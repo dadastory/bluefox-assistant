@@ -84,7 +84,9 @@ jobs:
           fi
           apk="bluefox-${GITHUB_REF_NAME}-arm64.apk"
           "$tools/apksigner" sign --ks "$ks" --ks-key-alias bluefox --ks-pass env:STORE_PASS --out "$apk" input/app-preview.apk
-          "$tools/apksigner" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 2efd783ad90302c499be3f4c81c18099bfcbe148a3b23284fe00c40b87b91261'
+          certs=$("$tools/apksigner" verify --print-certs "$apk")
+          fingerprints=$(printf '%s\n' "$certs" | awk '/ certificate SHA-256 digest: / {print $NF}' | sort -u)
+          test "$fingerprints" = '2efd783ad90302c499be3f4c81c18099bfcbe148a3b23284fe00c40b87b91261'
           sha256sum "$apk" > "$apk.sha256"
       - name: Publish signed preview
         env:
