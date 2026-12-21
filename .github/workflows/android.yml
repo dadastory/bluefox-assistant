@@ -1,0 +1,67 @@
+name: Android
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+      - name: Prepare JNI and run tests
+        run: |
+          python3 -I tools/prepare_jni.py
+          ./gradlew --no-daemon testDebugUnitTest
+      - name: Verify voice assets and build preview
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        run: |
+          python3 -I tools/voice.py
+          python3 -B tools/stream.py
+          python3 -I tools/voice.py --verify
+          python3 -B tools/stream.py --verify
+          ./gradlew --no-daemon assemblePreview
+          apk=app/build/outputs/apk/preview/app-preview.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify "$apk"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            test "$GITHUB_REF_NAME" = "v$(jq -r '.elements[0].versionName' app/build/outputs/apk/preview/output-metadata.json)"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        with:
+          name: preview-ci-only-${{ github.sha }}
+          path: app/build/outputs/apk/preview/app-preview.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  release-draft:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Prepare draft for locally signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --prerelease \
+            --title "小蓝 $GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,10 @@
+<!-- Android 12+ requires a nonempty recognitionService name but ignores its value. -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="ai.bluefox.BlueSessionService"
+    android:recognitionService="ai.bluefox.BlueVoiceService"
+    android:supportsAssist="true"
+    android:supportsLocalInteraction="false"
+    android:supportsLaunchVoiceAssistFromKeyguard="false"
+    android:usesAssistData="false"
+    android:usesAssistScreenshots="false"
+    android:usesAssistStructureScreenContent="false" />

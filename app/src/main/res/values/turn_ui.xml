@@ -1,0 +1,16 @@
+<resources>
+    <string name="turn_ui_mic">Start voice input</string>
+    <string name="turn_ui_pause">Still listening…</string>
+    <string name="turn_ui_listening_again">Listening for a follow-up…</string>
+    <string name="turn_ui_hint">Speak now. Your question sends automatically when you finish.</string>
+    <string name="turn_ui_input">Voice input</string>
+    <string name="turn_ui_input_detail">Tap the microphone in chat to speak without a wake phrase.</string>
+    <string name="turn_ui_haptics">Vibrate for voice input</string>
+    <string name="turn_ui_follow">Listen for follow-ups</string>
+    <string name="turn_ui_privacy">Off by default. When enabled, the microphone turns on again automatically after a reply and may pick up other people nearby.</string>
+    <string name="turn_ui_assistant">Default digital assistant</string>
+    <string name="turn_ui_default">Blue is your default assistant. Unlock your phone and use the assistant gesture to speak.</string>
+    <string name="turn_ui_choose">In system settings, choose Blue as your default digital assistant. Then use the assistant gesture while your phone is unlocked.</string>
+    <string name="turn_ui_assistant_settings">Open assistant settings</string>
+    <string name="turn_hold_cancel">Hold to cancel</string>
+</resources>

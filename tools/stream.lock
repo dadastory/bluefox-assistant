@@ -1,0 +1,5 @@
+1a70c593d71e53f023f5f55b0b4cfff5055abb786ee3992e5f63dc2e273cc4fa 13091040 stream pkufool/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20 fe4123ca09cd7efaef00fe0ed88219211bc5b77e decoder-epoch-99-avg-1.int8.onnx
+8fa764187a261844f859d7143ebaa563af5d10adfece4c18a8f414c88cba2a9b 181895032 stream pkufool/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20 fe4123ca09cd7efaef00fe0ed88219211bc5b77e encoder-epoch-99-avg-1.int8.onnx
+1ed689c5ed19dbaa725d9d191bb4822b5f4855a39e1ffd28cbc1f340d25b2ee0 3228404 stream pkufool/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20 fe4123ca09cd7efaef00fe0ed88219211bc5b77e joiner-epoch-99-avg-1.int8.onnx
+a8e0e4ec53810e433789b54a5c0134a7eaa2ffca595a6334d54c00da858841d3 56317 stream pkufool/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20 fe4123ca09cd7efaef00fe0ed88219211bc5b77e tokens.txt
+2623a2953f6ff3d2c1e61740c6cdb7168133479b267dfef114a4a3cc5bdd788f 2327524 stream silero-vad 5.1.2 silero_vad.onnx

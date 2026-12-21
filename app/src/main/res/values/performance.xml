@@ -1,0 +1,4 @@
+<resources>
+    <string name="live_preview">Test live synthesis</string>
+    <string name="synth_sample">Hello, this is Blue. Today is a good day for a walk.</string>
+</resources>

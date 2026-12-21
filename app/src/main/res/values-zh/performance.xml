@@ -1,0 +1,4 @@
+<resources>
+    <string name="live_preview">试听实时合成</string>
+    <string name="synth_sample">你好，我是小蓝。今天适合出去散散步。</string>
+</resources>

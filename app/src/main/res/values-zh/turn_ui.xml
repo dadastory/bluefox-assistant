@@ -1,0 +1,16 @@
+<resources>
+    <string name="turn_ui_mic">开始语音输入</string>
+    <string name="turn_ui_pause">还在听，可以继续说…</string>
+    <string name="turn_ui_listening_again">正在听你的追问…</string>
+    <string name="turn_ui_hint">请说出你的问题，说完后会自动发送。</string>
+    <string name="turn_ui_input">语音输入</string>
+    <string name="turn_ui_input_detail">点按聊天页的麦克风即可直接说话，无需唤醒词。</string>
+    <string name="turn_ui_haptics">语音输入振动反馈</string>
+    <string name="turn_ui_follow">连续追问</string>
+    <string name="turn_ui_privacy">默认关闭。开启后，每次回复结束时麦克风会自动重新开启，可能收录身边其他人的声音。</string>
+    <string name="turn_ui_assistant">默认数字助理</string>
+    <string name="turn_ui_default">小蓝已是默认助理。解锁手机后，使用系统助理手势即可说话。</string>
+    <string name="turn_ui_choose">在系统设置中将默认数字助理设为“小蓝”。解锁手机后，使用系统助理手势即可说话。</string>
+    <string name="turn_ui_assistant_settings">打开助理设置</string>
+    <string name="turn_hold_cancel">长按取消本轮</string>
+</resources>

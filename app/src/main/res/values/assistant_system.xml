@@ -1,0 +1,12 @@
+<resources>
+    <string name="assistant_role">Default digital assistant</string>
+    <string name="assistant_default_apps">Open default apps instead</string>
+    <string name="launch_trusted">Trusted apps</string>
+    <string name="launch_scope">Only direct launch requests skip confirmation. This does not grant access inside apps.</string>
+    <string name="launch_revoke">Revoke</string>
+    <string name="launch_once">Allow once</string>
+    <string name="launch_remember">Allow and remember this app</string>
+    <string name="launch_prompt">Open %1$s (%2$s)?</string>
+    <string name="launch_requested">Launch requested for %1$s.</string>
+    <string name="assistant_settings_unavailable">Open Settings and search for “Digital assistant”.</string>
+</resources>

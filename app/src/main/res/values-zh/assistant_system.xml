@@ -1,0 +1,12 @@
+<resources>
+    <string name="assistant_role">默认数字助理</string>
+    <string name="assistant_default_apps">备用入口：打开默认应用</string>
+    <string name="launch_trusted">已信任的应用</string>
+    <string name="launch_scope">仅明确要求打开应用时免确认，不授予应用内操作权限。</string>
+    <string name="launch_revoke">撤销</string>
+    <string name="launch_once">仅允许一次</string>
+    <string name="launch_remember">允许并记住此应用</string>
+    <string name="launch_prompt">打开「%1$s」吗？\n%2$s</string>
+    <string name="launch_requested">已请求打开「%1$s」。</string>
+    <string name="assistant_settings_unavailable">请在系统设置中搜索“数字助理”。</string>
+</resources>

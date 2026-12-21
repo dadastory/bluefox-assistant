@@ -1,0 +1,11 @@
+<resources>
+    <string name="orb_channel">Floating blue fox</string>
+    <string name="orb_hint">Tap the fox to speak, hold for chat, or drag to move.</string>
+    <string name="orb_stop">Turn off floating fox</string>
+    <string name="orb_idle">Ready</string>
+    <string name="orb_listening">Listening</string>
+    <string name="orb_paused">Paused</string>
+    <string name="orb_processing">Processing</string>
+    <string name="orb_speaking">Speaking</string>
+    <string name="orb_failed">Error. Open chat for details.</string>
+</resources>

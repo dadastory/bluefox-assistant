@@ -1,0 +1,11 @@
+<resources>
+    <string name="orb_channel">蓝狐悬浮球</string>
+    <string name="orb_hint">轻点蓝狐说话，长按打开聊天，拖动调整位置。</string>
+    <string name="orb_stop">关闭悬浮球</string>
+    <string name="orb_idle">待机</string>
+    <string name="orb_listening">正在聆听</string>
+    <string name="orb_paused">已暂停</string>
+    <string name="orb_processing">正在处理</string>
+    <string name="orb_speaking">正在播报</string>
+    <string name="orb_failed">遇到问题，请打开聊天查看详情。</string>
+</resources>

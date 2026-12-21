@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Moonlit ruff and pointed ears, kept inside the circular overlay. -->
+    <path android:fillColor="#DFF4FF" android:pathData="M54,0 A54,54 0,1 1,54 108 A54,54 0,1 1,54 0Z"/>
+    <path android:fillColor="#103D97" android:pathData="M21,48 Q12,28 20,14 Q32,16 44,32 L64,32 Q76,16 88,14 Q96,28 87,48 L98,62 L91,63 L95,70 Q71,78 60,91 Q54,97 48,91 Q37,78 13,70 L17,63 L10,62Z"/>
+    <path android:fillColor="#297AFF" android:pathData="M20,17 Q37,24 43,34 L65,34 Q71,24 88,17 L82,49 H26Z"/>
+    <path android:fillColor="#80E5FF" android:pathData="M23,24 Q21,37 29,47 L38,38 Q33,29 23,24 M85,24 Q87,37 79,47 L70,38 Q75,29 85,24"/>
+    <path android:fillColor="#1761E4" android:pathData="M13,60 Q23,36 45,31 L41,27 Q50,26 55,30 L63,27 L61,31 Q85,36 95,60 L82,65 L54,86 L26,65Z"/>
+    <path android:fillColor="#329BFF" android:pathData="M22,47 Q33,35 47,32 L43,28 L55,31 L61,29 L59,33 Q73,35 85,47 Q65,40 54,69 Q43,40 22,47Z"/>
+    <path android:fillColor="#B8DCFF" android:pathData="M15,61 Q31,54 54,72 Q77,54 93,61 L87,64 L92,69 Q73,76 59,89 Q54,94 49,89 Q35,76 16,69 L21,64Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M16,59 Q38,51 54,72 Q70,51 92,59 L82,64 L89,67 Q71,72 59,86 Q54,90 49,86 Q37,72 19,67 L26,64Z"/>
+    <path android:fillColor="#092659" android:pathData="M32,56 C32,47 42,48 42,57 C42,67 32,65 32,56 M76,56 C76,47 66,48 66,57 C66,67 76,65 76,56 M48,72 Q54,69 60,72 Q61,76 54,79 Q47,76 48,72"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M34,54 a2,2 0,1 0,4 0 a2,2 0,1 0,-4 0 M68,54 a2,2 0,1 0,4 0 a2,2 0,1 0,-4 0"/>
+    <path android:strokeColor="#092659" android:strokeLineCap="round" android:strokeWidth="1.8" android:pathData="M54,78 Q51,83 47,79 M54,78 Q57,83 61,79"/>
+</vector>
