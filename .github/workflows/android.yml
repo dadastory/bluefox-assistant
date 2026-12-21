@@ -28,7 +28,7 @@ jobs:
           if git ls-files | grep -Ei '(^|/)(openspec|agents?\.md|\.claude|\.env[^/]*|local\.properties|releases)(/|$)|\.(apk|aab|jks|p12|keystore|pem|key)$'; then exit 1; fi
       - name: Install Android SDK packages
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"'
-      - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Prepare JNI and run tests
         run: |
           python3 -I tools/prepare_jni.py
