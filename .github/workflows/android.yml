@@ -17,10 +17,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: '17'
+      - name: Check repository policy
+        run: |
+          git diff-tree --check -r HEAD
+          if git ls-files | grep -Ei '(^|/)(openspec|agents?\.md|\.claude|\.env[^/]*|local\.properties|releases)(/|$)|\.(apk|aab|jks|p12|keystore|pem|key)$'; then exit 1; fi
       - name: Install Android SDK packages
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"'
       - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
@@ -51,3 +56,42 @@ jobs:
           compression-level: 0
           retention-days: 3
 
+  publish:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'dadastory/bluefox-assistant'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: preview-ci-only-${{ github.sha }}
+          path: input
+      - name: Sign and verify the release APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ks="$RUNNER_TEMP/bluefox.p12"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          if [[ ! -x "$tools/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;37.0.0'
+          fi
+          apk="bluefox-${GITHUB_REF_NAME}-arm64.apk"
+          "$tools/apksigner" sign --ks "$ks" --ks-key-alias bluefox --ks-pass env:STORE_PASS --out "$apk" input/app-preview.apk
+          "$tools/apksigner" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 2efd783ad90302c499be3f4c81c18099bfcbe148a3b23284fe00c40b87b91261'
+          sha256sum "$apk" > "$apk.sha256"
+      - name: Publish signed preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          apk="bluefox-${GITHUB_REF_NAME}-arm64.apk"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --generate-notes \
+            --title "小蓝 $GITHUB_REF_NAME" --notes 'Android 12+ · ARM64。首个公开版本使用专用签名，与早期本地调试签名不兼容，请先备份数据。' \
+            "$apk" "$apk.sha256"

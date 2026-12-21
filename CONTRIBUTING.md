@@ -15,10 +15,12 @@
 
 ## 版本维护
 
-发布时递增 `app/build.gradle.kts` 的 `versionCode`，更新 `versionName` 和 [更新记录](CHANGELOG.md)。体验版沿用最初的本地调试签名，其他开发机自行构建的 APK 不一定能覆盖已有安装。签名材料需私下安全保管，不能提交到仓库。公开分发前请核对模型、音色、音频和依赖的授权条件。
+发布时递增 `app/build.gradle.kts` 的 `versionCode`，更新 `versionName` 和 [更新记录](CHANGELOG.md)。
+
+使用 `feat(scope): 描述`、`fix(scope): 描述`、`docs: 描述` 等标题。PR 需通过单测、发布 Lint、Gradle Wrapper 和仓库文件检查。安全问题请走[私密反馈](SECURITY.md)。
 
 ### Android 发布流程
 
-1. 向 `main` 推送或提交 PR 会运行单元测试。手动运行 Android 工作流可构建完整体验版做验证。
-2. 更新版本并推送与 `versionName` 一致的 `vX.Y.Z` 标签。工作流校验模型、构建 APK、检查签名和版本，在成功后创建预发布草稿。已存在的发布不会被覆盖。
-3. CI 构件使用临时签名，不能作为升级包。维护者在保有原签名的可信环境执行 `./gradlew testDebugUnitTest assemblePreview`，比对上一版签名和包名，确认版本号递增，生成 SHA-256 校验文件。将签名 APK 和校验文件上传到草稿，复核后发布。不要上传签名密钥。
+1. 在 `main` 确认测试通过后，推送与 `versionName` 相符的 `vX.Y.Z` 标签。手动运行仅验证构建，不发布。
+2. Actions 校验模型和版本，在隔离任务中使用专用证书重新签名，核验证书指纹，发布预发布 APK 和 SHA-256 文件。构建任务和 PR 不使用签名材料。
+3. 只分发 Releases 下的签名 APK。不要将签名材料提交至仓库，发布前还需核对第三方资源的授权。
